@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f9f5f0;
+  --background-end: #f0e6d8;
+  --foreground: #4a3f35;
+  --card-bg: #fffcf7;
+  --accent: #8b6f4e;
+  --accent-hover: #755d3f;
+  --font-heading: var(--font-lora);
+  --font-body: var(--font-poppins);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-accent: var(--accent);
+  --font-sans: var(--font-poppins);
+  --font-serif: var(--font-lora);
 }
 
 body {
-  background: var(--background);
+  background: linear-gradient(135deg, var(--background) 0%, var(--background-end) 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+.quiz-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(139, 111, 78, 0.1);
+}
+
+.answer-button {
+  background: white;
+  border: 2px solid #e8dfd4;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  width: 100%;
+}
+
+.answer-button:hover {
+  border-color: var(--accent);
+  background: #faf7f2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 111, 78, 0.15);
+}
+
+.answer-button:active {
+  transform: translateY(0);
+}
+
+.primary-button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 111, 78, 0.25);
+}
+
+.progress-bar {
+  background: #e8dfd4;
+  border-radius: 10px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: var(--accent);
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.3s ease;
 }
